@@ -20,12 +20,19 @@
             width: 750px;
             background: #fff;
             padding: 15px;
-            margin-bottom: 20px;
+            margin-top: 20px;
+            opacity: 0.3;
+            transition: opacity 0.3s;
             border-radius: 8px;
             box-shadow: 0 2px 5px rgba(0,0,0,0.1);
             display: flex;
             gap: 10px;
             box-sizing: border-box;
+        }
+
+        .search-container:hover,
+        .search-container:focus-within {
+            opacity: 1;
         }
 
         .search-input {
@@ -274,13 +281,6 @@
 </head>
 <body>
 
-<!-- সার্চ সেকশন -->
-<div class="search-container">
-    <input type="text" id="searchInput" class="search-input" placeholder="সনদ নং / জন্ম নিবন্ধনের শেষ ৪ ডিজিট বা নাম লিখুন (যেমন: ১৬৬৮ বা 1668)...">
-    <button onclick="searchCitizen()" class="search-btn">অনুসন্ধান</button>
-    <button onclick="window.print()" class="print-btn">প্রিন্ট করুন</button>
-</div>
-
 <!-- সার্টিফিকেট সেকশন -->
 <div class="certificate">
     <img src="logo.png" class="seal-watermark" alt="সীলমোহর">
@@ -370,6 +370,13 @@
     </div>
 </div>
 
+<!-- সার্চ সেকশন (নিচে, আবছা) -->
+<div class="search-container">
+    <input type="text" id="searchInput" class="search-input" inputmode="numeric" placeholder="সনদ নং / জন্ম নিবন্ধনের শেষ ৪ ডিজিট লিখুন (যেমন: ১৬৬৮)...">
+    <button onclick="searchCitizen()" class="search-btn">অনুসন্ধান</button>
+    <button onclick="window.print()" class="print-btn">প্রিন্ট করুন</button>
+</div>
+
 <script>
     // একাধিক ব্যক্তির ডাটাবেস
     const citizens = [
@@ -414,14 +421,14 @@
         address: "মহল্লা/রাস্তা: কেওয়া পশ্চিম খন্ড<br>ওয়ার্ড নং: ০৮, ব্লক-সি, হোল্ডিং নং- ১৫৬<br>ডাকঘর: মাওনা বাজার<br>শ্রীপুর পৌরসভা, গাজীপুর।"
     },
     {
-        certNo: "২০২৬০০০০০০০০০০০০০০২৫৫৬",
-        date: "২০২৬-১১-১৫",
-        photo: "rojina.jpg",
-        name: "রোজিনা খাতুন সুমাইয়া",
-        father: "রুহুল আমীন",
-        mother: "শামচুন্নাহার আক্তার",
-        birthReg: "২০০৬৩৩২৫৫০৯১৬৬৭০২",
-        address: "মহল্লা/রাস্তা: বহেরারচালা <br>ওয়ার্ড নং: ০৯, ব্লক-সি, হোল্ডিং নং- ১৯ <br>ডাকঘর: গিলাবেড়াইদ<br>শ্রীপুর পৌরসভা, গাজীপুর।"
+        certNo: "২০২৬০০০০০০০০০০০০০০২৪৯৯",
+        date: "২০২৬-০৭-২৯",
+        photo: "chale.jpg",
+        name: "ছালে আহাম্মদ",
+        father: "কবির আহাম্মদ",
+        mother: "রেজিয়া বেগম",
+        birthReg: "১৯৭৮৩০২১৫০৬০০২৭৯১",
+        address: "মহল্লা/রাস্তা: কেওয়া পশ্চিম খন্ড<br>ওয়ার্ড নং: ০৮, ব্লক-সি, হোল্ডিং নং- ১৮৩<br>ডাকঘর: মাওনা বাজার<br>শ্রীপুর পৌরসভা, গাজীপুর।"
     },
     {
         certNo: "২০২৬০০০০০০০০০০০০০০২৫০১",
@@ -653,6 +660,26 @@
         birthReg: "৭৮১৮৪৬৫১৯২",
         address: "মহল্লা/রাস্তা: কেওয়া পশ্চিম খন্ড<br>ওয়ার্ড নং: ০৮, ব্লক-এ, হোল্ডিং নং- ৪৮<br>ডাকঘর: মাওনা বাজার<br>শ্রীপুর পৌরসভা, গাজীপুর।"
     },
+    {
+        certNo: "২০২৬০০০০০০০০০০০২৫৫৬",
+        date: "২০২৬-০৮-২৪",
+        photo: "rojina.jpg",
+        name: "রোজিনা খাতুন সুমাইয়া",
+        father: "রুহুল আমীন",
+        mother: "শামছুন্নাহার আক্তার",
+        birthReg: "২০০৬৩৩২৫৫০৯১৬৬৭০২",
+        address: "মহল্লা/রাস্তা: বহেরারচালা<br>ওয়ার্ড নং: ০৯, ব্লক-সি, হোল্ডিং নং- ১৯<br>ডাকঘর: গিলাবেড়াইদ<br>শ্রীপুর পৌরসভা, গাজীপুর।"
+    },
+    {
+        certNo: "২০২৬০০০০০০০০০০০২৫০১",
+        date: "২০২৬-১২-০৯",
+        photo: "shihab.jpg",
+        name: "মোঃ জাহিদ হাসান শিহাব",
+        father: "মোঃ মজিবুর রহমান",
+        mother: "জাহানারা বেগম",
+        birthReg: "১৯৯৪৩৩২৮৬০৯০০০০০০১",
+        address: "মহল্লা/রাস্তা: কেওয়া পশ্চিম খন্ড<br>ওয়ার্ড নং: ০৯, ব্লক-এ, হোল্ডিং নং- ৩০৮<br>ডাকঘর: মাওনা বাজার<br>শ্রীপুর পৌরসভা, গাজীপুর।"
+    },
     ];
 
     // ইংরেজি সংখ্যাকে বাংলায় রূপান্তর করার ফাংশন
@@ -693,17 +720,17 @@
 
         const query = convertToBanglaDigit(rawQuery).toLowerCase();
 
-        const result = citizens.find(c => {
-            const matchesFull = c.certNo.includes(query) || 
-                                c.name.toLowerCase().includes(query) || 
-                                c.birthReg.includes(query);
+        // ৪ ডিজিটের কোয়েরি হলে শুধু সনদ/জন্মনিবন্ধনের শেষ ৪ ডিজিটের সাথে মিলবে
+        const isLast4 = /^[০-৯]{4}$/.test(query);
+        let result = citizens.find(c => c.certNo.endsWith(query))
+                  || citizens.find(c => c.birthReg.endsWith(query));
 
-            const certLast4 = c.certNo.slice(-4);
-            const birthLast4 = c.birthReg.slice(-4);
-            const matchesLast4 = (query === certLast4) || (query === birthLast4);
-
-            return matchesFull || matchesLast4;
-        });
+        if (!result && !isLast4) {
+            result = citizens.find(c =>
+                c.certNo.includes(query) ||
+                c.birthReg.includes(query) ||
+                c.name.toLowerCase().includes(query));
+        }
 
         if (result) {
             displayCitizenData(result);
